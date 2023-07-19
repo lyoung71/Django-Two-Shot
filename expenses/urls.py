@@ -25,4 +25,5 @@ urlpatterns = [
     path("", redirect_to_receipts_list, name = "homepage"),
     path("admin/", admin.site.urls),
     path("receipts/", include("receipts.urls")),
+    path("accounts/", include("accounts.urls")),
 ]
