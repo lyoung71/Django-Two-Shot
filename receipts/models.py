@@ -1,5 +1,6 @@
 from django.db import models
 from django.contrib.auth.models import User
+from datetime import datetime
 # Create your models here.
 class ExpenseCategory(models.Model):
     name = models.CharField(max_length=50)
@@ -28,7 +29,8 @@ class Receipt(models.Model):
         max_digits= 10,
         decimal_places= 3,
     )
-    date = models.DateTimeField()
+    date = models.DateTimeField(
+    )
     purchaser = models.ForeignKey(
         User,
         related_name="receipts",
