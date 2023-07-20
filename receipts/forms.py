@@ -1,5 +1,5 @@
 from django.forms import ModelForm
-from receipts.models import Receipt
+from receipts.models import Receipt, ExpenseCategory
 
 class CreateReceipt(ModelForm):
     class Meta:
@@ -11,4 +11,11 @@ class CreateReceipt(ModelForm):
             "date",
             "category",
             "account",
+        ]
+
+class CreateCategory(ModelForm):
+    class Meta:
+        model = ExpenseCategory
+        fields = [
+            "name",
         ]

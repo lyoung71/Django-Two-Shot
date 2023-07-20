@@ -1,7 +1,7 @@
 from django.shortcuts import render, redirect
 from receipts.models import ExpenseCategory, Account, Receipt
 from django.contrib.auth.decorators import login_required
-from receipts.forms import CreateReceipt
+from receipts.forms import CreateReceipt, CreateCategory
 # Create your views here.
 
 @login_required
@@ -43,3 +43,19 @@ def account_list(request):
         "account_list": account_list
     }
     return render (request, "receipts/accounts.html", context)
+
+@login_required
+def create_category (request):
+    if request.method == "POST":
+        form = CreateCategory(request.POST)
+        if form.is_valid():
+            category = form.save(False)
+            category.owner = request.user
+            category.save()
+            return redirect("category_list")
+    else:
+        form = CreateCategory
+    context = {
+        "form": form
+    }
+    return render(request, "receipts/create_category.html", context)
