@@ -10,7 +10,7 @@ def Show_Receipts (request):
     context = {
         "receipts_list": receipts_list
     }
-    return render (request, "receipts/list.html", context)
+    return render(request, "receipts/list.html", context)
 
 @login_required
 def create_receipt(request):
@@ -20,10 +20,26 @@ def create_receipt(request):
             receipt = form.save(False)
             receipt.purchaser = request.user
             receipt.save()
-            return redirect ("home")
+            return redirect("home")
     else:
         form = CreateReceipt
     context = {
         "form": form
     }
     return render(request, "receipts/create.html", context)
+
+@login_required
+def category_list(request):
+    category_list = ExpenseCategory.objects.filter(owner = request.user )
+    context = {
+        "category_list": category_list
+    }
+    return render(request, "receipts/categories.html", context)
+
+@login_required
+def account_list(request):
+    account_list = Account.objects.filter(owner = request.user)
+    context = {
+        "account_list": account_list
+    }
+    return render (request, "receipts/accounts.html", context)
